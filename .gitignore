@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+*.log
+*.tmp
+cred-*.xml
+.DS_Store
+Thumbs.db
+.env
+.env.*

@@ -1,0 +1,48 @@
+appId: com.twindeck.app
+productName: TwinDeck
+copyright: Copyright © 2026 TwinDeck Contributors
+directories:
+  output: dist
+  buildResources: assets
+
+files:
+  - src/**/*
+  - assets/icon.ico
+  - assets/icon.png
+  - package.json
+  - "!src/ps/**"
+
+extraResources:
+  - from: scripts/ps
+    to: ps
+    filter:
+      - "*.ps1"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: assets/icon.ico
+  artifactName: "${productName}-${version}-${arch}-${target}.${ext}"
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TwinDeck
+  uninstallDisplayName: TwinDeck
+
+portable:
+  artifactName: "${productName}-${version}-Portable.${ext}"
+
+publish:
+  provider: github
+  owner: singh-sanjiv
+  repo: twindeck
+  releaseType: release

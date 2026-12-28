@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>TwinDeck — Multi-Account Workspace Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Custom Frameless Windows Titlebar -->
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.5" y="4" width="11.5" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+          <path d="M14 7.5H19C20.38 7.5 21.5 8.62 21.5 10V18C21.5 19.38 20.38 20.5 19 20.5H10.5C9.12 20.5 8 19.38 8 18" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">TwinDeck</span>
+      </div>
+
+      <div class="titlebar-search">
+        <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="globalSearch" type="text" placeholder="Filter apps, spaces, or paths..." autocomplete="off" spellcheck="false" />
+        <kbd class="kbd-hint">Ctrl K</kbd>
+      </div>
+
+      <div class="window-controls">
+        <button id="btnMin" class="win-btn" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btnMax" class="win-btn" title="Maximize" aria-label="Maximize">
+          <svg viewBox="0 0 12 12" fill="none"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <button id="btnClose" class="win-btn win-close" title="Close" aria-label="Close">
+          <svg viewBox="0 0 12 12" fill="none"><path d="M2.5 2.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <!-- Left Navigation Rail -->
+      <aside class="sidebar">
+        <nav class="nav-group" aria-label="Primary">
+          <button class="nav-item active" data-view="launchpad">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            <span>Launchpad</span>
+            <span id="navCountInstances" class="nav-count">0</span>
+          </button>
+
+          <button class="nav-item" data-view="catalog">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
+            </svg>
+            <span>Installed Apps</span>
+            <span id="navCountCatalog" class="nav-count">0</span>
+          </button>
+
+          <button class="nav-item" data-view="spaces">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>Spaces</span>
+            <span id="navCountSpaces" class="nav-count">0</span>
+          </button>
+
+          <button class="nav-item" data-view="folders">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+            </svg>
+            <span>Shared Folders</span>
+            <span id="navCountFolders" class="nav-count">0</span>
+          </button>
+
+          <button class="nav-item" data-view="settings">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Updates &amp; Settings</span>
+            <span id="navUpdateBadge" class="nav-count">v1.0.0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section-header">
+          <span>Active Spaces</span>
+          <button id="btnSidebarNewSpace" class="icon-btn-xs" title="Create new Space" aria-label="Create new Space">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+
+        <div id="sidebarSpacesList" class="sidebar-spaces"></div>
+
+        <div class="sidebar-footer">
+          <div class="engine-badge">
+            <span class="pulse-dot"></span>
+            <span>Native Windows Isolation</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Surface -->
+      <main class="main-surface">
+        <div id="updateBanner" class="update-banner hidden"></div>
+        <div class="view-header">
+          <div class="view-header-left">
+            <h1 id="viewTitle">Launchpad</h1>
+            <p id="viewSubtitle" class="view-subtitle">Launch isolated multi-account apps side-by-side on this desktop.</p>
+          </div>
+          <div id="viewActions" class="view-actions"></div>
+        </div>
+
+        <div id="spaceFilterBar" class="filter-bar hidden"></div>
+
+        <div id="contentArea" class="content-area"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer Overlay -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="drawerPanel" class="drawer-panel hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawerTitle">Add App</h2>
+        <p id="drawerSubtitle" class="drawer-subtitle"></p>
+      </div>
+      <button id="btnCloseDrawer" class="icon-btn" aria-label="Close panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div id="drawerFooter" class="drawer-footer"></div>
+  </aside>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
