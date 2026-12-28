@@ -27,10 +27,10 @@ win:
       arch:
         - x64
   icon: assets/icon.ico
-  artifactName: "${productName}-${version}-${arch}-${target}.${ext}"
   requestedExecutionLevel: asInvoker
 
 nsis:
+  artifactName: "${productName}-${version}-Setup.${ext}"
   oneClick: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
